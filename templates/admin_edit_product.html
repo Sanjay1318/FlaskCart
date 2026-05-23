@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Product - Ecom.in</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--teal:#00b4d8;--teal-d:#0077b6;--gr:#16a34a;--re:#be123c;--bg:#f4f6f9;--card:#fff;--text:#1a1a2e;--muted:#6b7280;--border:#e5e7eb;--shadow-sm:0 1px 3px rgba(0,0,0,.07);--shadow:0 4px 16px rgba(0,0,0,.09);--r:14px;--r-sm:8px;--r-full:999px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+nav{background:var(--primary);position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.nw{max-width:1000px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:12px;height:66px}
+.logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#fff;text-decoration:none;flex-shrink:0}
+.logo em{font-style:normal;color:var(--teal)}
+.crumb{color:rgba(255,255,255,.45);font-size:14px;margin-left:4px}
+.crumb strong{color:rgba(255,255,255,.8)}
+.sp{flex:1}
+.nib{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--r-sm);color:rgba(255,255,255,.8);text-decoration:none;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.15);background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.nib:hover{background:rgba(255,255,255,.1);color:#fff}
+.nb2{background:var(--secondary);border-top:1px solid rgba(255,255,255,.06)}
+.nb2i{max-width:1000px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:3px;height:42px}
+.n2a{padding:6px 16px;color:rgba(255,255,255,.7);font-size:13px;font-weight:500;text-decoration:none;border-radius:var(--r-sm);transition:all .15s}
+.n2a:hover{background:rgba(255,255,255,.1);color:#fff}
+/* FLASH */
+.fw{max-width:1000px;margin:14px auto 0;padding:0 24px;width:100%}
+.fl{padding:10px 16px;border-radius:var(--r-sm);font-size:14px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.fl.success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.fl.error{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+/* MAIN */
+.main{flex:1;max-width:1000px;width:100%;margin:0 auto;padding:24px 24px 60px}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.ph-left h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--text)}
+.ph-left p{font-size:13px;color:var(--muted);margin-top:5px}
+.pid-chip{font-family:monospace;font-size:13px;background:#f1f5f9;color:var(--muted);padding:7px 14px;border-radius:var(--r-sm);border:1px solid var(--border);font-weight:600}
+/* CARD */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-sm);border:1px solid var(--border);margin-bottom:20px;overflow:hidden}
+.card-head{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:#fafbfc}
+.card-head h2{font-size:15px;font-weight:700;color:var(--text)}
+.card-body{padding:22px}
+/* FORM */
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:7px}
+.req{color:var(--re);margin-left:2px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:#fafafa;outline:none;transition:border-color .2s,box-shadow .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal-d);box-shadow:0 0 0 3px rgba(0,119,182,.1);background:#fff}
+.fg input:disabled{background:#f1f5f9;color:var(--muted);cursor:not-allowed}
+.fg textarea{resize:vertical;min-height:90px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
+@media(max-width:600px){.fr,.fr3{grid-template-columns:1fr}}
+.hint{font-size:11px;color:var(--muted);margin-top:4px}
+/* IMAGE GRID */
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:10px}
+.img-card{border:2px solid var(--border);border-radius:12px;padding:10px;background:#f8f9fc;position:relative;transition:border-color .15s}
+.img-card.primary{border-color:var(--teal-d);box-shadow:0 0 0 3px rgba(0,119,182,.1)}
+.pri-badge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--teal-d);color:#fff;font-size:10px;font-weight:800;padding:2px 10px;border-radius:var(--r-full);white-space:nowrap;letter-spacing:.3px}
+.img-card img{width:100%;height:112px;object-fit:contain;background:#fff;border-radius:8px;margin-bottom:10px}
+.img-btns{display:flex;flex-direction:column;gap:6px}
+.icbtn{width:100%;padding:6px 0;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .15s;border:1px solid;display:flex;align-items:center;justify-content:center;gap:4px}
+.icbtn:hover{opacity:.8}
+.icbtn.set-pri{background:#eff6ff;color:var(--teal-d);border-color:#bfdbfe}
+.icbtn.del-img{background:#fff1f2;color:var(--re);border-color:#fecdd3}
+.no-imgs{color:var(--muted);font-size:14px;padding:20px 0;text-align:center;border:2px dashed var(--border);border-radius:10px;margin-top:8px}
+/* UPLOAD ZONE */
+.uz{border:2px dashed var(--border);border-radius:12px;padding:22px;text-align:center;cursor:pointer;background:#f8f9fc;position:relative;transition:all .2s;margin-top:6px}
+.uz:hover,.uz.drag{border-color:var(--teal-d);background:#f0f9ff}
+.uz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.uzi{font-size:30px;margin-bottom:7px}
+.uz p{font-size:13px;color:var(--muted)}
+.uz strong{color:var(--teal-d)}
+.pvs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pt{position:relative;width:70px;height:70px}
+.pt img{width:100%;height:100%;object-fit:cover;border-radius:9px;border:2px solid var(--border)}
+.pt .prm{position:absolute;top:-6px;right:-6px;width:18px;height:18px;background:var(--re);color:#fff;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;font-weight:800;line-height:1}
+/* BUTTONS */
+.btn-row{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.btn-save{flex:1;min-width:140px;padding:13px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;box-shadow:0 4px 14px rgba(0,119,182,.25);letter-spacing:.3px}
+.btn-save:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,119,182,.35)}
+.btn-cancel{padding:13px 24px;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:10px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.btn-cancel:hover{border-color:var(--teal-d);color:var(--teal-d)}
+footer{background:var(--primary);color:rgba(255,255,255,.4);text-align:center;padding:16px;font-size:13px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nw">
+    <a href="/" class="logo">Ecom<em>.in</em></a>
+    <span class="crumb">/ <strong>Edit Product</strong></span>
+    <div class="sp"></div>
+    <form action="/admin_logout" method="post" style="margin:0">
+      <button type="submit" class="nib">Logout</button>
+    </form>
+  </div>
+</nav>
+<div class="nb2">
+  <div class="nb2i">
+    <a href="/admin_dashboard" class="n2a">Back to Dashboard</a>
+    <a href="/" target="_blank" class="n2a">View Store</a>
+  </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<div class="fw">{% for cat,msg in messages %}<div class="fl {{ cat }}">{{ msg }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+
+<div class="main">
+  <div class="ph">
+    <div class="ph-left">
+      <h1>Edit Product</h1>
+      <p>Update details, manage images and adjust stock levels.</p>
+    </div>
+    <span class="pid-chip">{{ product.product_id }}</span>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Product Details</h2></div>
+    <div class="card-body">
+      <form method="POST" action="/admin/edit_product/{{ product.product_id }}" enctype="multipart/form-data">
+
+        <div class="fg">
+          <label>Product ID (auto-generated, read-only)</label>
+          <input type="text" value="{{ product.product_id }}" disabled>
+        </div>
+
+        <div class="fg">
+          <label>Product Name <span class="req">*</span></label>
+          <input type="text" name="product_name" value="{{ product.product_name }}" required>
+        </div>
+
+        <div class="fr">
+          <div class="fg">
+            <label>Price (INR) <span class="req">*</span></label>
+            <input type="number" name="price" step="0.01" min="0" value="{{ product.price }}" required>
+          </div>
+          <div class="fg">
+            <label>Original Price (INR)</label>
+            <input type="number" name="original_price" step="0.01" min="0" value="{{ product.original_price or '' }}" placeholder="For discount display">
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fg">
+            <label>Category <span class="req">*</span></label>
+            <select name="category" class="category-select" required>
+              {% for c in all_categories %}
+              <option value="{{ c }}" {% if c == product.category %}selected{% endif %}>{{ c }}</option>
+              {% endfor %}
+              <option value="__new__">New category</option>
+            </select>
+            <input type="text" name="new_category" class="new-category-input" placeholder="Enter new category name" style="display:none;margin-top:8px">
+          </div>
+          <div class="fg">
+            <label>Brand</label>
+            <input type="text" name="brand" value="{{ product.brand or '' }}" placeholder="e.g. Samsung">
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fg">
+            <label>Stock Quantity</label>
+            <input type="number" name="stock" min="0" value="{{ product.stock or 0 }}">
+          </div>
+          <div class="fg">
+            <label>Rating (0.0 - 5.0)</label>
+            <input type="number" name="rating" min="0" max="5" step="0.1" value="{{ product.rating or 4.0 }}">
+          </div>
+        </div>
+
+        <div class="fg">
+          <label>Description</label>
+          <textarea name="description">{{ product.description or '' }}</textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-save">Save Changes</button>
+          <a href="/admin_dashboard" class="btn-cancel">Cancel</a>
+        </div>
+      </form>
+
+        <!-- CURRENT IMAGES -->
+        <div class="fg">
+          <label>Current Images</label>
+          {% if imgs %}
+            <div class="img-grid">
+              {% for img in imgs %}
+              <div class="img-card {% if img.is_primary %}primary{% endif %}">
+                {% if img.is_primary %}<span class="pri-badge">Primary</span>{% endif %}
+                <img src="{{ img.img_url }}" alt="{{ product.product_name }}"
+                     onerror="this.src='/static/images/placeholder.png'">
+                <div class="img-btns">
+                  {% if not img.is_primary %}
+                  <form action="/admin/set_primary/{{ img.id }}/{{ product.product_id }}" method="post" style="margin:0">
+                    <button type="submit" class="icbtn set-pri">Set Primary</button>
+                  </form>
+                  {% endif %}
+                  <form action="/admin/delete_image/{{ img.id }}" method="post" style="margin:0"
+                        onsubmit="return confirm('Delete this image permanently?')">
+                    <button type="submit" class="icbtn del-img">Delete</button>
+                  </form>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="no-imgs">No images uploaded yet. Add some below.</div>
+          {% endif %}
+        </div>
+
+        <!-- ADD MORE IMAGES -->
+        <form method="POST" action="/admin/upload_product_images/{{ product.product_id }}" enctype="multipart/form-data">
+        <div class="fg">
+          <label>Add More Images</label>
+          <div class="uz" id="uz-edit">
+            <input type="file" name="images" accept="image/*" multiple onchange="previewImgs(this,'pv-edit')">
+            <div class="uzi">+</div>
+            <p><strong>Click to upload</strong> or drag & drop</p>
+            <p style="font-size:12px;margin-top:3px;color:#9ca3af">PNG, JPG, WEBP - max 10MB each</p>
+          </div>
+          <div class="pvs" id="pv-edit"></div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn-save">Upload Images</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2026 Ecom.in | All Rights Reserved</footer>
+<script>
+function previewImgs(input,previewId){
+  const strip=document.getElementById(previewId);strip.innerHTML='';
+  Array.from(input.files).forEach(file=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      const w=document.createElement('div');w.className='pt';
+      w.innerHTML='<img src="'+e.target.result+'" alt=""><button class="prm" type="button">x</button>';
+      w.querySelector('.prm').onclick=()=>w.remove();strip.appendChild(w);
+    };r.readAsDataURL(file);
+  });
+}
+function bindCategoryInputs(){
+  document.querySelectorAll('.category-select').forEach(select=>{
+    const input=select.parentElement.querySelector('.new-category-input');
+    if(!input)return;
+    const sync=()=>{
+      const isNew=select.value==='__new__';
+      input.style.display=isNew?'block':'none';
+      input.required=isNew;
+      if(isNew)input.focus();else input.value='';
+    };
+    select.addEventListener('change',sync);
+    sync();
+  });
+}
+bindCategoryInputs();
+const uz=document.getElementById('uz-edit');
+if(uz){
+  uz.addEventListener('dragover',e=>{e.preventDefault();uz.classList.add('drag')});
+  uz.addEventListener('dragleave',()=>uz.classList.remove('drag'));
+  uz.addEventListener('drop',()=>uz.classList.remove('drag'));
+}
+</script>
+</body>
+</html>

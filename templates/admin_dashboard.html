@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Ecom.in</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--teal:#00b4d8;--teal-d:#0077b6;--gold:#f9a825;--gr:#16a34a;--re:#be123c;--bg:#f4f6f9;--card:#fff;--text:#1a1a2e;--muted:#6b7280;--border:#e5e7eb;--shadow-sm:0 1px 3px rgba(0,0,0,.07);--shadow:0 4px 16px rgba(0,0,0,.09);--r:14px;--r-sm:8px;--r-full:999px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+/* NAV */
+nav{background:var(--primary);position:sticky;top:0;z-index:300;box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.nw{max-width:1440px;margin:0 auto;padding:0 24px}
+.nt{display:flex;align-items:center;gap:12px;height:66px}
+.logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#fff;text-decoration:none;flex-shrink:0}
+.logo em{font-style:normal;color:var(--teal)}
+.crumb{color:rgba(255,255,255,.45);font-size:14px;margin-left:4px}
+.crumb strong{color:rgba(255,255,255,.8)}
+.sp{flex:1}
+.ap{background:rgba(233,69,96,.15);color:#ff8fa3;border:1px solid rgba(233,69,96,.3);border-radius:var(--r-full);padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.3px}
+.nib{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 11px;border-radius:10px;color:rgba(255,255,255,.82);text-decoration:none;font-size:11px;font-weight:600;border:none;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s;white-space:nowrap}
+.nib .ic{font-size:20px;line-height:1}
+.nib:hover{background:rgba(255,255,255,.1);color:#fff}
+.ndiv{width:1px;height:26px;background:rgba(255,255,255,.18);margin:0 2px}
+.nb2{background:var(--secondary);border-top:1px solid rgba(255,255,255,.06)}
+.nb2i{max-width:1440px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:3px;height:42px}
+.n2a{padding:6px 16px;color:rgba(255,255,255,.7);font-size:13px;font-weight:500;text-decoration:none;border-radius:var(--r-sm);transition:all .15s;border:none;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif}
+.n2a:hover,.n2a.act{background:rgba(255,255,255,.12);color:#fff}
+.n2a.add-btn{background:var(--accent);color:#fff;font-weight:700;margin-left:auto}
+.n2a.add-btn:hover{background:#c73652}
+/* FLASH */
+.fw{max-width:1440px;margin:14px auto 0;padding:0 24px;width:100%}
+.fl{padding:10px 16px;border-radius:var(--r-sm);font-size:14px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.fl.success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.fl.error{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+/* MAIN */
+.main{flex:1;max-width:1440px;width:100%;margin:0 auto;padding:24px 24px 60px}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+.sc{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow-sm);border:1px solid var(--border);display:flex;align-items:center;gap:14px}
+.si{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.si-1{background:linear-gradient(135deg,#dbeafe,#bfdbfe)}
+.si-2{background:linear-gradient(135deg,#fef3c7,#fde68a)}
+.si-3{background:linear-gradient(135deg,#dcfce7,#bbf7d0)}
+.si-4{background:linear-gradient(135deg,#fce7f3,#fbcfe8)}
+.sc-val{font-size:24px;font-weight:900;color:var(--text);line-height:1}
+.sc-lbl{font-size:13px;color:var(--muted);margin-top:3px}
+/* FILTER */
+.fb{background:var(--card);border-radius:var(--r);padding:14px 18px;margin-bottom:18px;box-shadow:var(--shadow-sm);border:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb input,.fb select{padding:9px 13px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:#fafafa;outline:none;transition:border-color .2s}
+.fb input{flex:1;min-width:200px}
+.fb input:focus,.fb select:focus{border-color:var(--teal-d)}
+.bfilt{padding:9px 22px;background:linear-gradient(135deg,var(--primary),#0f3460);color:#fff;border:none;border-radius:var(--r-sm);font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:transform .15s}
+.bfilt:hover{transform:translateY(-1px)}
+.bclr{padding:9px 14px;background:#f5f5f5;color:var(--muted);border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+/* TABLE */
+.tw{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-sm);border:1px solid var(--border);overflow:hidden}
+.ts{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1000px}
+thead{background:linear-gradient(135deg,var(--primary),#0f3460);color:#fff}
+thead th{padding:13px 14px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;white-space:nowrap}
+thead th:last-child{text-align:center}
+tbody tr{border-bottom:1px solid #f1f5f9;transition:background .15s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#f8fafc}
+tbody td{padding:13px 14px;font-size:14px;color:var(--text);vertical-align:middle}
+tbody td:last-child{text-align:center}
+.thumb{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#f8f9fc;padding:5px;border:1px solid var(--border)}
+.pid-tag{font-family:monospace;font-size:11px;color:var(--muted);background:#f1f5f9;padding:3px 8px;border-radius:6px;border:1px solid var(--border)}
+.price-c{font-weight:800;color:var(--text);font-size:15px}
+.orig-c{font-size:12px;color:var(--muted);text-decoration:line-through;display:block}
+.disc-c{font-size:11px;font-weight:700;color:var(--gr);background:#f0fdf4;padding:2px 6px;border-radius:var(--r-full)}
+.cat-b{background:#eff6ff;color:var(--teal-d);font-size:12px;font-weight:700;padding:4px 12px;border-radius:var(--r-full);border:1px solid #bfdbfe}
+.brand-b{font-size:12px;color:var(--muted);margin-top:3px}
+.stock-ok{color:var(--gr);font-weight:700;font-size:13px}
+.stock-lo{color:#d97706;font-weight:700;font-size:13px}
+.stock-no{color:var(--re);font-weight:700;font-size:13px}
+.rating-c{display:flex;align-items:center;gap:4px;font-size:13px}
+.stars{color:var(--gold)}
+.dsm{font-size:12px;color:var(--muted);margin-top:2px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag{display:flex;gap:7px;justify-content:center}
+.be,.bd{padding:6px 13px;border-radius:var(--r-sm);font-size:12px;font-weight:700;font-family:'DM Sans',sans-serif;border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.be{background:#eff6ff;color:var(--teal-d);border:1px solid #bfdbfe}
+.bd{background:#fff1f2;color:var(--re);border:1px solid #fecdd3}
+.be:hover{background:#dbeafe;transform:scale(1.04)}
+.bd:hover{background:#fecdd3;transform:scale(1.04)}
+.er td{padding:60px;text-align:center;color:var(--muted);font-size:16px}
+/* MODALS */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.modal{background:var(--card);border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.22);width:100%;max-width:580px;max-height:92vh;overflow-y:auto;animation:su .22s ease}
+.modal.sm-modal{max-width:420px}
+@keyframes su{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mh{padding:20px 24px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--card);z-index:1}
+.mh h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--text);font-weight:700}
+.mx{width:30px;height:30px;background:#f5f5f5;border:none;border-radius:8px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:background .15s;line-height:1}
+.mx:hover{background:#fff1f2;color:var(--re)}
+.mb{padding:20px 24px 26px}
+.fg{margin-bottom:15px}
+.fg label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.req{color:var(--re);margin-left:2px}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:#fafafa;outline:none;transition:border-color .2s,box-shadow .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal-d);box-shadow:0 0 0 3px rgba(0,119,182,.1);background:#fff}
+.fg textarea{resize:vertical;min-height:75px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
+.hint{font-size:11px;color:var(--muted);margin-top:4px}
+/* UPLOAD ZONE */
+.uz{border:2px dashed var(--border);border-radius:12px;padding:22px;text-align:center;cursor:pointer;background:#f8f9fc;position:relative;transition:all .2s;margin-top:6px}
+.uz:hover,.uz.drag{border-color:var(--teal-d);background:#f0f9ff}
+.uz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.uzi{font-size:30px;margin-bottom:7px}
+.uz p{font-size:13px;color:var(--muted)}
+.uz strong{color:var(--teal-d)}
+.pvs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pt{position:relative;width:70px;height:70px}
+.pt img{width:100%;height:100%;object-fit:cover;border-radius:9px;border:2px solid var(--border)}
+.pt .prm{position:absolute;top:-6px;right:-6px;width:18px;height:18px;background:var(--re);color:#fff;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;font-weight:800;line-height:1}
+.bs{width:100%;padding:13px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;margin-top:8px;box-shadow:0 4px 14px rgba(0,119,182,.25);letter-spacing:.3px}
+.bs:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,119,182,.32)}
+.bs.accent-btn{background:linear-gradient(135deg,var(--accent),#c73652);box-shadow:0 4px 14px rgba(233,69,96,.28)}
+.bs.accent-btn:hover{box-shadow:0 8px 20px rgba(233,69,96,.38)}
+/* DELETE CONFIRM */
+.conf{padding:32px 26px 28px;text-align:center}
+.conf .cico{font-size:54px;margin-bottom:14px}
+.conf h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:10px;color:var(--text)}
+.conf p{color:var(--muted);font-size:14px;margin-bottom:26px;line-height:1.6}
+.ca{display:flex;gap:12px;justify-content:center}
+.bca{padding:11px 26px;background:#f5f5f5;color:var(--text);border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .15s}
+.bca:hover{background:#e5e7eb}
+.bcd{padding:11px 26px;background:var(--re);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(190,18,60,.28);transition:all .15s}
+.bcd:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(190,18,60,.38)}
+footer{background:var(--primary);color:rgba(255,255,255,.4);text-align:center;padding:16px;font-size:13px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nw">
+    <div class="nt">
+      <a href="/" class="logo">Ecom<em>.in</em></a>
+      <span class="crumb">/ <strong>Admin Panel</strong></span>
+      <div class="sp"></div>
+      <span class="ap">🔐 {{ admin_name }}</span>
+      <div class="ndiv"></div>
+      <form action="/admin_logout" method="post" style="margin:0">
+        <button type="submit" class="nib"><span class="ic">🚪</span><span>Logout</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="nb2">
+    <div class="nb2i">
+      <a href="/admin_dashboard" class="n2a act">📦 Products</a>
+      <a href="/" target="_blank" class="n2a">🏠 View Store</a>
+      <button type="button" class="n2a add-btn" onclick="openModal('madd')">＋ Add Product</button>
+    </div>
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<div class="fw">{% for cat,msg in messages %}<div class="fl {{ cat }}">{{ msg }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+
+<div class="main">
+  <!-- STATS -->
+  <div class="stats">
+    <div class="sc"><div class="si si-1">📦</div><div><div class="sc-val">{{ t_prod }}</div><div class="sc-lbl">Total Products</div></div></div>
+    <div class="sc"><div class="si si-2">👥</div><div><div class="sc-val">{{ t_users }}</div><div class="sc-lbl">Registered Users</div></div></div>
+    <div class="sc"><div class="si si-3">🛒</div><div><div class="sc-val">{{ t_cart }}</div><div class="sc-lbl">Cart Items</div></div></div>
+    <div class="sc"><div class="si si-4">📋</div><div><div class="sc-val">{{ t_orders }}</div><div class="sc-lbl">Total Orders</div></div></div>
+  </div>
+
+  <!-- FILTER -->
+  <form method="get" action="/admin_dashboard" class="fb">
+    <input type="text" name="search" placeholder="🔍 Search by name, brand or product ID..." value="{{ search }}">
+    <select name="category">
+      <option value="">All Categories</option>
+      {% for cat in categories %}
+      <option value="{{ cat }}" {% if cat==selected_category %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="bfilt">Filter</button>
+    {% if search or selected_category %}
+    <a href="/admin_dashboard" class="bclr">✕ Clear</a>
+    {% endif %}
+  </form>
+
+  <!-- TABLE -->
+  <div class="tw"><div class="ts">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:44px">#</th>
+          <th style="width:70px">Image</th>
+          <th>Product</th>
+          <th>Product ID</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Stock</th>
+          <th>Rating</th>
+          <th style="width:170px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% if products %}
+        {% for p in products %}
+        <tr>
+          <td style="color:var(--muted);font-size:12px;font-weight:600">{{ loop.index }}</td>
+          <td><img class="thumb" src="{{ p.img }}" alt="{{ p.product_name }}" onerror="this.src='/static/images/placeholder.png'"></td>
+          <td>
+            <div style="font-weight:700;font-size:14px">{{ p.product_name }}</div>
+            {% if p.brand %}<div class="brand-b">{{ p.brand }}</div>{% endif %}
+            {% if p.description %}<div class="dsm">{{ p.description }}</div>{% endif %}
+          </td>
+          <td><span class="pid-tag">{{ p.product_id }}</span></td>
+          <td>
+            <span class="price-c">₹{{ "{:,.0f}".format(p.price) }}</span>
+            {% if p.original_price and p.original_price > p.price %}
+            <span class="orig-c">₹{{ "{:,.0f}".format(p.original_price) }}</span>
+            <span class="disc-c">-{{ p.discount }}% off</span>
+            {% endif %}
+          </td>
+          <td><span class="cat-b">{{ p.category }}</span></td>
+          <td>
+            {% if p.stock > 10 %}<span class="stock-ok">✅ {{ p.stock }}</span>
+            {% elif p.stock > 0 %}<span class="stock-lo">⚠️ {{ p.stock }} left</span>
+            {% else %}<span class="stock-no">❌ Out of stock</span>{% endif %}
+          </td>
+          <td>
+            <div class="rating-c">
+              <span class="stars">★</span>
+              <span>{{ p.rating }}</span>
+            </div>
+          </td>
+          <td>
+            <div class="ag">
+              <a href="/admin/edit_product/{{ p.product_id }}" class="be">✏️ Edit</a>
+              <button class="bd" type="button"
+                onclick="openDel({{ p.product_id|tojson }},{{ p.product_name|tojson }})">
+                🗑 Del</button>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr class="er"><td colspan="9">No products found. <a href="/admin_dashboard" style="color:var(--teal-d)">Clear filters</a></td></tr>
+      {% endif %}
+      </tbody>
+    </table>
+  </div></div>
+</div>
+<footer>© 2026 Ecom.in | All Rights Reserved</footer>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="ov" id="madd">
+  <div class="modal">
+    <div class="mh"><h3>➕ Add New Product</h3><button class="mx" type="button" onclick="closeModal('madd')">×</button></div>
+    <div class="mb">
+      <form action="/admin/add_product" method="post" enctype="multipart/form-data">
+        <div style="background:#f0f9ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--teal-d);font-weight:500">
+          ℹ️ Product ID is auto-generated as <strong>PRD-YYYYMMDD-XXXXX</strong> — unique and permanent.
+        </div>
+        <div class="fr">
+          <div class="fg">
+            <label>Price (₹) <span class="req">*</span></label>
+            <input type="number" name="price" step="0.01" min="0" placeholder="29999" required>
+          </div>
+          <div class="fg">
+            <label>Original Price (₹)</label>
+            <input type="number" name="original_price" step="0.01" min="0" placeholder="39999">
+            <div class="hint">For discount display</div>
+          </div>
+        </div>
+        <div class="fg"><label>Product Name <span class="req">*</span></label><input type="text" name="product_name" placeholder="e.g. Samsung Galaxy S25 Ultra" required></div>
+        <div class="fr">
+          <div class="fg">
+            <label>Category <span class="req">*</span></label>
+            <select name="category" class="category-select" required>
+              <option value="">— Select —</option>
+              {% for c in all_categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+              <option value="__new__">New category</option>
+            </select>
+            <input type="text" name="new_category" class="new-category-input" placeholder="Enter new category name" style="display:none;margin-top:8px">
+          </div>
+          <div class="fg"><label>Brand</label><input type="text" name="brand" placeholder="e.g. Samsung"></div>
+        </div>
+        <div class="fr">
+          <div class="fg"><label>Stock Quantity</label><input type="number" name="stock" min="0" value="0"></div>
+          <div class="fg"><label>Rating (0–5)</label><input type="number" name="rating" min="0" max="5" step="0.1" value="4.0"></div>
+        </div>
+        <div class="fg"><label>Description</label><textarea name="description" placeholder="Detailed product description..."></textarea></div>
+        <div class="fg">
+          <label>Product Images</label>
+          <div class="uz" id="uz-add">
+            <input type="file" name="images" accept="image/*" multiple onchange="previewImgs(this,'pv-add')">
+            <div class="uzi">🖼️</div>
+            <p><strong>Click to upload</strong> or drag & drop images here</p>
+            <p style="font-size:12px;margin-top:4px;color:#9ca3af">PNG, JPG, WEBP — max 10MB each. First image = primary/thumbnail.</p>
+          </div>
+          <div class="pvs" id="pv-add"></div>
+        </div>
+        <button type="submit" class="bs accent-btn">Add Product</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="ov" id="mdel">
+  <div class="modal sm-modal">
+    <div class="conf">
+      <div class="cico">🗑️</div>
+      <h3>Delete Product?</h3>
+      <p id="del-msg">This will permanently remove the product, all its images, and remove it from all carts.</p>
+      <div class="ca">
+        <button type="button" class="bca" onclick="closeModal('mdel')">Cancel</button>
+        <form id="del-form" action="" method="post" style="margin:0">
+          <button type="submit" class="bcd">Yes, Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.open').forEach(m=>closeModal(m.id))});
+function openDel(pid,name){
+  document.getElementById('del-msg').textContent='Delete "'+name+'"? This cannot be undone.';
+  document.getElementById('del-form').action='/admin/delete_product/'+encodeURIComponent(pid);
+  openModal('mdel');
+}
+function previewImgs(input,previewId){
+  const strip=document.getElementById(previewId);strip.innerHTML='';
+  Array.from(input.files).forEach(file=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      const w=document.createElement('div');w.className='pt';
+      w.innerHTML='<img src="'+e.target.result+'" alt=""><button class="prm" type="button">×</button>';
+      w.querySelector('.prm').onclick=()=>w.remove();strip.appendChild(w);
+    };r.readAsDataURL(file);
+  });
+}
+function bindCategoryInputs(){
+  document.querySelectorAll('.category-select').forEach(select=>{
+    const input=select.parentElement.querySelector('.new-category-input');
+    if(!input)return;
+    const sync=()=>{
+      const isNew=select.value==='__new__';
+      input.style.display=isNew?'block':'none';
+      input.required=isNew;
+      if(isNew)input.focus();else input.value='';
+    };
+    select.addEventListener('change',sync);
+    sync();
+  });
+}
+bindCategoryInputs();
+document.querySelectorAll('.uz').forEach(z=>{
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('drag')});
+  z.addEventListener('dragleave',()=>z.classList.remove('drag'));
+  z.addEventListener('drop',()=>z.classList.remove('drag'));
+});
+</script>
+</body>
+</html>

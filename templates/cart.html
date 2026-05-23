@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart — Ecom.in</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--teal:#00b4d8;--teal-d:#0077b6;--gold:#f9a825;--gr:#16a34a;--re:#be123c;--bg:#f8f9fc;--card:#fff;--text:#1a1a2e;--muted:#6b7280;--border:#e5e7eb;--shadow-sm:0 1px 3px rgba(0,0,0,.07);--shadow:0 4px 16px rgba(0,0,0,.09);--r:14px;--r-sm:8px;--r-full:999px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+nav{background:var(--primary);position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.nw{max-width:1400px;margin:0 auto;padding:0 24px}
+.nt{display:flex;align-items:center;gap:14px;height:68px}
+.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;text-decoration:none}
+.logo em{font-style:normal;color:var(--teal)}
+.ns{flex:1;display:flex;max-width:620px;margin:0 auto;background:#fff;border-radius:var(--r-sm);overflow:hidden}
+.ns input{flex:1;padding:10px 16px;border:none;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;color:var(--text)}
+.ns button{padding:10px 20px;background:var(--accent);border:none;color:#fff;font-size:14px;cursor:pointer;font-weight:700;font-family:'DM Sans',sans-serif}
+.ni{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.nib{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 11px;border-radius:10px;color:rgba(255,255,255,.82);text-decoration:none;font-size:11px;font-weight:600;border:none;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s;white-space:nowrap;position:relative}
+.nib .ic{font-size:20px;line-height:1}
+.nib:hover,.nib.act{background:rgba(255,255,255,.1);color:#fff}
+.cbadge{position:absolute;top:3px;right:5px;background:var(--accent);color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;border-radius:50px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.ndiv{width:1px;height:26px;background:rgba(255,255,255,.18);margin:0 2px}
+.aw{position:relative}
+.aw:hover .ad{display:block}
+.ad{display:none;position:absolute;top:calc(100%+10px);right:0;background:#fff;border-radius:12px;box-shadow:var(--shadow);min-width:190px;overflow:hidden;z-index:400;border:1px solid var(--border)}
+.ad a,.ad button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 16px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);text-decoration:none;background:transparent;border:none;cursor:pointer;transition:background .15s;text-align:left;font-weight:500}
+.ad a:hover,.ad button:hover{background:#f8f9fc}
+.ad .sep{height:1px;background:var(--border);margin:4px 0}
+.ad .lo{color:var(--accent)}
+.nc{background:var(--secondary);border-top:1px solid rgba(255,255,255,.06)}
+.nci{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;height:42px}
+.nci::-webkit-scrollbar{display:none}
+.nca{padding:6px 14px;color:rgba(255,255,255,.72);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;border-radius:var(--r-sm);transition:all .15s}
+.nca:hover,.nca.act{background:rgba(255,255,255,.12);color:#fff}
+/* FLASH */
+.fw{max-width:1200px;margin:12px auto 0;padding:0 24px;width:100%}
+.fl{padding:10px 15px;border-radius:var(--r-sm);font-size:14px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.fl.success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.fl.error{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+/* MAIN */
+.main{flex:1;max-width:1200px;width:100%;margin:24px auto 0;padding:0 24px 60px}
+.page-head{margin-bottom:24px}
+.page-head h1{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--text)}
+.page-head p{font-size:14px;color:var(--muted);margin-top:4px}
+/* LAYOUT */
+.cl{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+@media(max-width:860px){.cl{grid-template-columns:1fr}}
+/* ITEMS PANEL */
+.iw{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--border)}
+.iw-head{background:linear-gradient(135deg,var(--primary),#0f3460);color:#fff;padding:14px 20px;display:grid;grid-template-columns:80px 1fr 120px 120px 100px 56px;gap:10px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;align-items:center}
+@media(max-width:680px){.iw-head{display:none}.ir{grid-template-columns:72px 1fr}}.ir{display:grid;grid-template-columns:80px 1fr 120px 120px 100px 56px;gap:10px;padding:16px 20px;border-bottom:1px solid var(--border);align-items:center;transition:background .15s}
+.ir:last-child{border-bottom:none}
+.ir:hover{background:#fafbfc}
+.iimg{width:68px;height:68px;object-fit:contain;border-radius:10px;background:#f8f9fc;padding:6px;border:1px solid var(--border)}
+.iname{font-size:14px;font-weight:700;color:var(--text);line-height:1.35;margin-bottom:4px}
+.icat{font-size:12px;color:var(--muted);background:#f0f9ff;padding:2px 8px;border-radius:var(--r-full);display:inline-block;font-weight:500}
+.iprice{font-size:15px;font-weight:700;color:var(--text)}
+.isub{font-size:16px;font-weight:800;color:var(--primary)}
+/* QTY STEPPER */
+.qf{display:flex;align-items:center;background:#f8f9fc;border:1.5px solid var(--border);border-radius:var(--r-sm);overflow:hidden;width:fit-content}
+.qb{width:32px;height:32px;background:transparent;border:none;color:var(--text);font-size:18px;font-weight:700;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif}
+.qb:hover{background:#e5e7eb}
+.qv{width:36px;height:32px;border:none;border-left:1.5px solid var(--border);border-right:1.5px solid var(--border);text-align:center;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;outline:none}
+.brm{background:transparent;border:none;cursor:pointer;color:var(--muted);font-size:20px;transition:color .15s;padding:6px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center}
+.brm:hover{color:var(--re);background:#fff1f2}
+/* SUMMARY CARD */
+.sm{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-sm);border:1px solid var(--border);overflow:hidden;position:sticky;top:90px}
+.sm-head{background:linear-gradient(135deg,var(--primary),#0f3460);padding:16px 20px}
+.sm-head h3{font-family:'Playfair Display',serif;font-size:18px;color:#fff;font-weight:700}
+.sm-body{padding:20px}
+.sr{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid var(--border)}
+.sr:last-of-type{border-bottom:none}
+.sr .slabel{color:var(--muted)}
+.sr .sval{font-weight:600;color:var(--text)}
+.sr.free .sval{color:var(--gr);font-weight:700}
+.divider{height:1px;background:var(--border);margin:12px 0}
+.sr.grand{padding:12px 0 0;border-bottom:none}
+.sr.grand .slabel{font-size:16px;font-weight:700;color:var(--text)}
+.sr.grand .sval{font-size:22px;font-weight:900;color:var(--primary)}
+.badge-green{background:#f0fdf4;color:var(--gr);font-size:13px;font-weight:600;padding:8px 14px;border-radius:var(--r-sm);border:1px solid #bbf7d0;text-align:center;margin:12px 0}
+.btn-checkout{display:block;width:100%;padding:15px;background:linear-gradient(135deg,var(--gr),#15803d);color:#fff;border:none;border-radius:var(--r-sm);font-size:16px;font-weight:800;font-family:'DM Sans',sans-serif;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 4px 16px rgba(22,163,74,.35);transition:all .18s;letter-spacing:.3px;margin-top:16px}
+.btn-checkout:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(22,163,74,.45)}
+.btn-cont{display:block;width:100%;margin-top:10px;padding:12px;background:#fff;color:var(--text);border:2px solid var(--border);border-radius:var(--r-sm);font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;text-align:center;text-decoration:none;transition:all .15s}
+.btn-cont:hover{border-color:var(--teal-d);color:var(--teal-d)}
+/* SECURE BADGES */
+.secure-row{display:flex;justify-content:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap}
+.sec-badge{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px}
+/* EMPTY */
+.es{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-sm);border:1px solid var(--border);padding:80px 24px;text-align:center}
+.es .ei{font-size:64px;margin-bottom:20px}
+.es h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--text);margin-bottom:10px}
+.es p{color:var(--muted);font-size:16px;margin-bottom:30px;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.6}
+.btn-shop{display:inline-block;padding:14px 36px;background:linear-gradient(135deg,var(--primary),#0f3460);color:#fff;border-radius:var(--r-sm);font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(26,26,46,.3);transition:all .18s}
+.btn-shop:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,26,46,.4)}
+footer{background:var(--primary);color:rgba(255,255,255,.4);text-align:center;padding:18px;font-size:13px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nw">
+    <div class="nt">
+      <a href="/" class="logo">Ecom<em>.in</em></a>
+      <form method="get" action="/user_dashboard" class="ns">
+        <input type="text" name="search" placeholder="Search products, brands...">
+        <button type="submit">🔍</button>
+      </form>
+      <div class="ni">
+        <a href="/cart" class="nib act">
+          <span class="ic">🛒</span><span>Cart</span>
+          {% if items %}<span class="cbadge">{{ items|length }}</span>{% endif %}
+        </a>
+        <div class="ndiv"></div>
+        <div class="aw">
+          <div class="nib"><span class="ic">👤</span><span>{{ profile_name[:10] }}</span></div>
+          <div class="ad">
+            <a href="/user_dashboard">🛍️ Continue Shopping</a>
+            <div class="sep"></div>
+            <form action="/logout" method="post" style="margin:0">
+              <button type="submit" class="lo">🚪 Logout</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nc">
+    <div class="nci">
+      <a href="/user_dashboard" class="nca">🏷️ All Products</a>
+      {% for cat in categories %}
+      <a href="/user_dashboard?category={{ cat }}" class="nca">{{ cat }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<div class="fw">{% for cat,msg in messages %}<div class="fl {{ cat }}">{{ msg }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+
+<div class="main">
+  <div class="page-head">
+    <h1>🛒 Shopping Cart</h1>
+    <p>{% if items %}{{ items|length }} item{{ 's' if items|length!=1 else '' }} in your cart{% else %}Your cart is empty{% endif %}</p>
+  </div>
+
+  {% if items %}
+  <div class="cl">
+    <!-- ITEMS -->
+    <div class="iw">
+      <div class="iw-head">
+        <div>Product</div><div>Details</div><div>Unit Price</div>
+        <div>Quantity</div><div>Subtotal</div><div>Del</div>
+      </div>
+      {% for item in items %}
+      <div class="ir">
+        <div>
+          <a href="/product/{{ item.product_id }}">
+            <img class="iimg" src="{{ item.img }}" alt="{{ item.product_name }}"
+                 onerror="this.src='/static/images/placeholder.png'">
+          </a>
+        </div>
+        <div>
+          <a href="/product/{{ item.product_id }}" style="text-decoration:none;color:inherit">
+            <div class="iname">{{ item.product_name }}</div>
+            <div class="icat">{{ item.category }}</div>
+            {% if item.stock < 5 and item.stock > 0 %}
+            <div style="font-size:12px;color:#d97706;margin-top:4px;font-weight:600">⚠️ Only {{ item.stock }} left</div>
+            {% endif %}
+          </a>
+        </div>
+        <div class="iprice">₹{{ "{:,.0f}".format(item.price) }}</div>
+        <div>
+          <div class="qf">
+            <form action="/update_cart/{{ item.product_id }}" method="post" style="margin:0">
+              <input type="hidden" name="quantity" value="{{ item.quantity - 1 }}">
+              <button type="submit" class="qb">−</button>
+            </form>
+            <div class="qv">{{ item.quantity }}</div>
+            <form action="/update_cart/{{ item.product_id }}" method="post" style="margin:0">
+              <input type="hidden" name="quantity" value="{{ item.quantity + 1 }}">
+              <button type="submit" class="qb">+</button>
+            </form>
+          </div>
+        </div>
+        <div class="isub">₹{{ "{:,.0f}".format(item.subtotal) }}</div>
+        <div>
+          <form action="/remove_from_cart/{{ item.product_id }}" method="post" style="margin:0">
+            <button type="submit" class="brm" title="Remove item">🗑</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="sm">
+      <div class="sm-head"><h3>Order Summary</h3></div>
+      <div class="sm-body">
+        <div class="sr"><span class="slabel">Subtotal ({{ items|length }} items)</span><span class="sval">₹{{ "{:,.0f}".format(total) }}</span></div>
+        <div class="sr"><span class="slabel">Delivery Charges</span><span class="sval free">{% if total >= 499 %}FREE{% else %}₹49{% endif %}</span></div>
+        <div class="sr"><span class="slabel">Platform Fee</span><span class="sval">₹0</span></div>
+
+        {% if total >= 499 %}
+        <div class="badge-green">🎉 You qualify for free delivery!</div>
+        {% else %}
+        <div style="font-size:12px;color:var(--muted);padding:8px 0;text-align:center">
+          Add ₹{{ "{:,.0f}".format(499 - total) }} more for free delivery
+        </div>
+        {% endif %}
+
+        <div class="divider"></div>
+        <div class="sr grand">
+          <span class="slabel">Total Amount</span>
+          <span class="sval">₹{{ "{:,.0f}".format(total if total >= 499 else total + 49) }}</span>
+        </div>
+
+        <a href="/checkout" class="btn-checkout">Proceed to Checkout →</a>
+        <a href="/user_dashboard" class="btn-cont">← Continue Shopping</a>
+
+        <div class="secure-row">
+          <span class="sec-badge">🔒 SSL Secure</span>
+          <span class="sec-badge">✅ Safe Checkout</span>
+          <span class="sec-badge">↩️ Easy Returns</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="es">
+    <div class="ei">🛍️</div>
+    <h3>Your cart is empty!</h3>
+    <p>Looks like you haven't added anything yet. Explore our wide range of products and find something you love.</p>
+    <a href="/user_dashboard" class="btn-shop">Start Shopping →</a>
+  </div>
+  {% endif %}
+</div>
+<footer>© 2026 Ecom.in | All Rights Reserved</footer>
+</body>
+</html>

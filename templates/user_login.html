@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Ecom.in</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--teal:#00b4d8;--teal-d:#0077b6;--bg:#f8f9fc;--card:#fff;--text:#1a1a2e;--muted:#6b7280;--border:#e5e7eb;--shadow:0 4px 16px rgba(0,0,0,.10);--r:14px;--r-sm:8px;--r-full:999px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+nav{background:var(--primary);position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.nav-wrap{max-width:1400px;margin:0 auto;padding:0 24px}
+.nav-top{display:flex;align-items:center;gap:16px;height:68px}
+.logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#fff;text-decoration:none}
+.logo em{font-style:normal;color:var(--teal)}
+.ns{flex:1;display:flex;max-width:600px;margin:0 auto;background:#fff;border-radius:var(--r-sm);overflow:hidden}
+.ns input{flex:1;padding:10px 16px;border:none;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;color:var(--text)}
+.ns button{padding:10px 20px;background:var(--accent);border:none;color:#fff;font-size:14px;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif}
+.ni{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.nib{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 12px;border-radius:10px;color:rgba(255,255,255,.82);text-decoration:none;font-size:11px;font-weight:600;border:none;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s;white-space:nowrap}
+.nib .ic{font-size:20px;line-height:1}
+.nib:hover,.nib.act{background:rgba(255,255,255,.1);color:#fff}
+.ndiv{width:1px;height:26px;background:rgba(255,255,255,.18);margin:0 2px}
+.nav-cats{background:var(--secondary);border-top:1px solid rgba(255,255,255,.06)}
+.nav-cats-inner{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;height:42px}
+.nav-cats-inner::-webkit-scrollbar{display:none}
+.nca{padding:6px 14px;color:rgba(255,255,255,.72);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;border-radius:var(--r-sm);transition:all .15s}
+.nca:hover{background:rgba(255,255,255,.1);color:#fff}
+.page-body{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 16px}
+.split{display:grid;grid-template-columns:1fr 1fr;max-width:900px;width:100%;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.12)}
+@media(max-width:680px){.split{grid-template-columns:1fr}.split-left{display:none}}
+.split-left{background:linear-gradient(160deg,var(--primary),#0f3460);display:flex;flex-direction:column;justify-content:center;padding:48px 40px;position:relative;overflow:hidden}
+.split-left::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(0,180,216,.15)}
+.split-left::after{content:'';position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:rgba(233,69,96,.1)}
+.split-left h2{font-family:'Playfair Display',serif;font-size:30px;color:#fff;line-height:1.2;margin-bottom:16px;position:relative;z-index:1}
+.split-left h2 span{color:var(--teal)}
+.split-left p{color:rgba(255,255,255,.65);font-size:15px;line-height:1.6;margin-bottom:24px;position:relative;z-index:1}
+.perks{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.perk{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.8);font-size:14px;font-weight:500}
+.perk .pi{font-size:18px}
+.split-right{padding:44px 40px}
+.rh{margin-bottom:26px}
+.rh h2{font-family:'Playfair Display',serif;font-size:26px;color:var(--text);margin-bottom:6px}
+.rh p{color:var(--muted);font-size:14px}
+.fl{padding:10px 14px;border-radius:var(--r-sm);font-size:13px;font-weight:500;margin-bottom:14px}
+.fl.error{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+.fl.success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:7px}
+.fg input{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:#fafafa;outline:none;transition:border-color .2s,box-shadow .2s}
+.fg input:focus{border-color:var(--teal-d);box-shadow:0 0 0 3px rgba(0,119,182,.12);background:#fff}
+.btn-login{width:100%;padding:13px;background:linear-gradient(135deg,var(--primary),#0f3460);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;box-shadow:0 4px 14px rgba(26,26,46,.3);letter-spacing:.3px}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,26,46,.4)}
+.div{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:13px}
+.div::before,.div::after{content:'';flex:1;height:1px;background:var(--border)}
+.btn-reg{width:100%;padding:12px;background:#fff;color:var(--teal-d);border:2px solid var(--teal-d);border-radius:10px;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s}
+.btn-reg:hover{background:var(--teal-d);color:#fff}
+footer{background:var(--primary);color:rgba(255,255,255,.4);text-align:center;padding:16px;font-size:13px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-wrap">
+    <div class="nav-top">
+      <a href="/" class="logo">Ecom<em>.in</em></a>
+      <form action="/user_dashboard" method="get" class="ns">
+        <input type="text" name="search" placeholder="Search products, brands and more...">
+        <button type="submit">🔍</button>
+      </form>
+      <div class="ni">
+        <a href="/login"    class="nib act"><span class="ic">👤</span><span>Login</span></a>
+        <div class="ndiv"></div>
+        <a href="/register" class="nib"><span class="ic">✍️</span><span>Register</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="nav-cats">
+    <div class="nav-cats-inner">
+      <a href="/login" class="nca">📱 Mobiles</a><a href="/login" class="nca">💻 Laptops</a>
+      <a href="/login" class="nca">📺 TVs</a><a href="/login" class="nca">❄️ AC</a>
+      <a href="/login" class="nca">🧊 Refrigerators</a><a href="/login" class="nca">⌚ Watches</a>
+      <a href="/login" class="nca">🎧 Accessories</a><a href="/login" class="nca">👟 Shoes</a>
+      <a href="/login" class="nca">👜 Bags</a><a href="/login" class="nca">📟 Tablets</a><a href="/login" class="nca">🏠 Home</a>
+    </div>
+  </div>
+</nav>
+<div class="page-body">
+  <div class="split">
+    <div class="split-left">
+      <h2>Welcome to<br><span>Ecom.in</span></h2>
+      <p>India's most trusted online shopping platform. Millions of products, unbeatable prices.</p>
+      <div class="perks">
+        <div class="perk"><span class="pi">🚚</span> Free delivery on orders above ₹499</div>
+        <div class="perk"><span class="pi">↩️</span> 7-day hassle-free returns</div>
+        <div class="perk"><span class="pi">🔒</span> 100% secure payments</div>
+        <div class="perk"><span class="pi">🎧</span> 24/7 customer support</div>
+      </div>
+    </div>
+    <div class="split-right">
+      <div class="rh"><h2>Sign In</h2><p>Welcome back! Please enter your details.</p></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat,msg in messages %}<div class="fl {{ cat }}">{{ msg }}</div>{% endfor %}
+      {% endwith %}
+      <form action="/user_login" method="post">
+        <div class="fg"><label>Username</label><input type="text" name="user_name" placeholder="Enter your username" required autocomplete="username"></div>
+        <div class="fg"><label>Password</label><input type="password" name="user_password" placeholder="Enter your password" required autocomplete="current-password"></div>
+        <button type="submit" class="btn-login">Sign In →</button>
+      </form>
+      <div class="div">or</div>
+      <form action="/register" method="get"><button type="submit" class="btn-reg">Create New Account</button></form>
+    </div>
+  </div>
+</div>
+<footer>© 2026 Ecom.in | All Rights Reserved</footer>
+</body>
+</html>
